@@ -53,14 +53,21 @@ class RelayCloudServiceProvider extends ServiceProvider
 
     protected function configureDefaultBroadcaster(): void
     {
-        // Only auto-configure if relay credentials are set
-        if (empty(config('relay.key')) || empty(config('relay.secret'))) {
-            return;
-        }
-
         // Only auto-configure if the user hasn't explicitly set a broadcaster
         // (i.e. BROADCAST_CONNECTION env var is not set to something else)
         $currentDefault = config('broadcasting.default');
+
+        // Only auto-configure if relay credentials are set
+        if (empty(config('relay.key')) || empty(config('relay.secret'))) {
+            // If relay-cloud is explicitly set as the default but credentials
+            // are missing, register a stub that throws a helpful error
+            if ($currentDefault === 'relay-cloud') {
+                throw new \RuntimeException(
+                    'Relay Cloud is set as your broadcast driver but RELAY_APP_KEY and RELAY_APP_SECRET are not configured. Add them to your .env file. Find your credentials at https://relaycloud.dev'
+                );
+            }
+            return;
+        }
         if ($currentDefault !== null && $currentDefault !== 'null' && $currentDefault !== 'relay-cloud') {
             return;
         }
