@@ -1,5 +1,5 @@
 {
-    "name": "relayhq/relay-cloud-laravel",
+    "name": "darknautica/relay-cloud-laravel",
     "description": "Official Laravel package for Relay Cloud — zero-config WebSocket broadcasting",
     "type": "library",
     "keywords": ["laravel", "websockets", "broadcasting", "relay", "pusher"],

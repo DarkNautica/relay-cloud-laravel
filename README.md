@@ -1,7 +1,7 @@
 # Relay Cloud for Laravel
 
 [![Tests](https://github.com/DarkNautica/relay-cloud-laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/DarkNautica/relay-cloud-laravel/actions/workflows/tests.yml)
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/relayhq/relay-cloud-laravel.svg)](https://packagist.org/packages/relayhq/relay-cloud-laravel)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/darknautica/relay-cloud-laravel.svg)](https://packagist.org/packages/darknautica/relay-cloud-laravel)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Zero-config WebSocket broadcasting for Laravel, powered by [Relay Cloud](https://relaycloud.dev).
@@ -9,7 +9,7 @@ Zero-config WebSocket broadcasting for Laravel, powered by [Relay Cloud](https:/
 ## Installation
 
 ```bash
-composer require relayhq/relay-cloud-laravel
+composer require darknautica/relay-cloud-laravel
 ```
 
 Add your credentials to `.env`:
@@ -114,7 +114,7 @@ To test the package in a local Laravel app before publishing to Packagist:
 2. Then require the package:
 
 ```bash
-composer require relayhq/relay-cloud-laravel:@dev
+composer require darknautica/relay-cloud-laravel:@dev
 ```
 
 ## Requirements
